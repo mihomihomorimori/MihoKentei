@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美穂検定（初級）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <h1 class="main-title">美穂検定</h1>
+            <p class="description">レベルを選んで挑戦してね！<br>全10問、あなたは何問正解できるかな？</p>
+            <div class="level-select-container">
+                <button class="level-btn btn-beginner" onclick="startQuiz('beginner')">初級</button>
+                <button class="level-btn btn-middle" onclick="startQuiz('middle')">中級</button>
+                <button class="level-btn btn-advanced" onclick="startQuiz('advanced')">上級</button>
+                <button class="level-btn btn-demon" onclick="startQuiz('demon')">鬼</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <div class="question-container">
+                <span class="question-number">Q<span id="q-number">1</span></span>
+                <h2 id="question-text">ここに問題が表示されます</h2>
+            </div>
+            <div id="options-container" class="options-container">
+                <!-- Options will be injected here -->
+            </div>
+        </section>
+
+        <!-- Feedback/Explanation Screen (Overlay) -->
+        <div id="feedback-overlay" class="feedback-overlay hidden">
+            <div class="feedback-content">
+                <h2 id="feedback-title"></h2> <!-- 正解！ or 残念... -->
+                <div class="explanation-box">
+                    <h3>解説</h3>
+                    <p id="explanation-text"></p>
+                </div>
+                <button id="next-btn" class="primary-btn">次へ</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <h2 class="result-title">結果発表</h2>
+            <div class="score-display">
+                <span class="score-label">正解数</span>
+                <span id="final-score" class="score-value">0</span>
+                <span class="score-total">/ 10</span>
+            </div>
+            <p id="result-message" class="result-message"></p>
+            <button id="retry-btn" class="secondary-btn">もう一度挑戦する</button>
+        </section>
+    </div>
+    <div id="pass-popup" class="pass-popup hidden">
+        <div class="pass-popup-content">
+            <h2 class="pass-title">合格おめでとう🌸</h2>
+            <p>美穂検定 合格です！</p>
+            <button id="close-popup-btn" class="primary-btn">閉じる</button>
+        </div>
+    </div>
+
+    <!-- Demon Level Certificate -->
+    <div id="demon-pass-popup" class="demon-certificate-overlay hidden">
+        <div class="certificate-frame">
+            <div class="certificate-content">
+                <div class="certificate-header">
+                    <span class="cert-seal">🌸</span>
+                    <h2 class="cert-title">美穂検定合格証</h2>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-main-text">
+                        あなたは数多くの難問を乗り越え、<br>
+                        美穂検定鬼級を合格したことを認めます。
+                    </p>
+                    <p class="cert-sub-text">
+                        美穂は非常に感謝しており、<br>
+                        あなたのことをもっと知りたい、もっと仲良くなりたいと考えております。
+                    </p>
+                    <p class="cert-footer-text">
+                        ぜひとも末永いご愛顧のほど、よろしくお願いいたします。
+                    </p>
+                </div>
+                <div class="cert-signature">
+                    <p class="cert-date" id="cert-date"></p>
+                    <p class="cert-name">上田 美穂</p>
+                </div>
+                <button id="close-demon-popup-btn" class="cert-close-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
